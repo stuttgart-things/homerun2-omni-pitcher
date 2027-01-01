@@ -428,7 +428,7 @@ internal/
   models/                  # Response structs
   pitcher/                 # Pitcher interface (Redis + File backends)
 kcl/                       # Kubernetes manifests (modular KCL)
-dagger/                    # CI functions (Lint, Build, Test, Scan)
+.dagger/homerun2-omni-pitcher/   # CI functions (Lint, Build, Test, Scan)
 .ko.yaml                   # ko build configuration
 Taskfile.yaml              # Task runner
 ```

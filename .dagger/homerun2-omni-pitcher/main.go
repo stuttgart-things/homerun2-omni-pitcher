@@ -7,15 +7,15 @@ package main
 
 import (
 	"context"
-	"dagger/dagger/internal/dagger"
+	"dagger/homerun2-omni-pitcher/internal/dagger"
 	"fmt"
 	"strings"
 )
 
-type Dagger struct{}
+type Homerun2OmniPitcher struct{}
 
 // Lint runs golangci-lint on the source code
-func (m *Dagger) Lint(
+func (m *Homerun2OmniPitcher) Lint(
 	ctx context.Context,
 	src *dagger.Directory,
 	// +optional
@@ -34,7 +34,7 @@ func (m *Dagger) Lint(
 //
 // Report-only by default (failOnVuln=false) so it can be adopted without
 // breaking the build; set failOnVuln=true to turn it into a gate.
-func (m *Dagger) Govulncheck(
+func (m *Homerun2OmniPitcher) Govulncheck(
 	ctx context.Context,
 	src *dagger.Directory,
 	// +optional
@@ -80,7 +80,7 @@ exit 0
 //
 // It returns the test output and fails the call when the suite fails - the
 // point being that CI can go red. See issue #168.
-func (m *Dagger) Test(
+func (m *Homerun2OmniPitcher) Test(
 	ctx context.Context,
 	src *dagger.Directory,
 	// +optional
@@ -110,7 +110,7 @@ func (m *Dagger) Test(
 }
 
 // Build compiles the Go binary
-func (m *Dagger) Build(
+func (m *Homerun2OmniPitcher) Build(
 	ctx context.Context,
 	src *dagger.Directory,
 	// +optional
@@ -140,7 +140,7 @@ func (m *Dagger) Build(
 }
 
 // BuildImage builds a container image using ko and optionally pushes it
-func (m *Dagger) BuildImage(
+func (m *Homerun2OmniPitcher) BuildImage(
 	ctx context.Context,
 	src *dagger.Directory,
 	// +optional
@@ -157,7 +157,7 @@ func (m *Dagger) BuildImage(
 }
 
 // ScanImage scans a container image for vulnerabilities using Trivy
-func (m *Dagger) ScanImage(
+func (m *Homerun2OmniPitcher) ScanImage(
 	ctx context.Context,
 	imageRef string,
 	// +optional
@@ -170,7 +170,7 @@ func (m *Dagger) ScanImage(
 }
 
 // BuildAndTestBinary builds the binary and runs integration tests with Redis
-func (m *Dagger) BuildAndTestBinary(
+func (m *Homerun2OmniPitcher) BuildAndTestBinary(
 	ctx context.Context,
 	source *dagger.Directory,
 	// +optional
@@ -283,7 +283,7 @@ exit 0
 
 // SmokeTest sends test messages to a deployed pitcher instance sequentially
 // with a delay between each, verifies HTTP responses, and returns a test report.
-func (m *Dagger) SmokeTest(
+func (m *Homerun2OmniPitcher) SmokeTest(
 	ctx context.Context,
 	// The base URL of the deployed pitcher (e.g., https://homerun2-omni-pitcher.example.com)
 	endpoint string,

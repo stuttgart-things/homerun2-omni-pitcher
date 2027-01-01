@@ -10,7 +10,7 @@ homerun2-omni-pitcher — Go HTTP microservice that accepts JSON messages via `P
 - **HTTP**: stdlib `net/http` (no framework)
 - **Queue**: Redis Streams via `homerun-library`
 - **Build**: ko (`.ko.yaml`), no Dockerfile
-- **CI**: Dagger modules (`dagger/main.go`), Taskfile
+- **CI**: Dagger modules (`.dagger/homerun2-omni-pitcher/main.go`), Taskfile
 - **Deploy**: KCL manifests (`kcl/`), Kustomize, Kubernetes
 - **Infra**: GitHub Actions, semantic-release, renovate
 
@@ -54,7 +54,7 @@ homerun2-omni-pitcher — Go HTTP microservice that accepts JSON messages via `P
 - `internal/middleware/` — auth middleware
 - `internal/config/` — env-based config loading
 - `internal/models/` — response structs
-- `dagger/main.go` — CI functions (Lint, Build, BuildImage, ScanImage, BuildAndTestBinary)
+- `.dagger/homerun2-omni-pitcher/main.go` — CI functions (Lint, Build, BuildImage, ScanImage, BuildAndTestBinary)
 - `kcl/` — Kubernetes manifests (modular: schema.k, labels.k, deploy.k, service.k, ingress.k, secret.k, configmap.k, serviceaccount.k, namespace.k)
 - `tests/kcl-deploy-profile.yaml` — KCL deployment profile for parameterized rendering
 - `Taskfile.yaml` — task runner for build/test/deploy/release
