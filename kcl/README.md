@@ -8,13 +8,13 @@ KCL-based Kubernetes manifests for homerun2-omni-pitcher. Renders Namespace, Ser
 
 ```bash
 # render with a profile file
-dagger call -m github.com/stuttgart-things/dagger/kcl@v0.82.0 run \
+dagger call -m github.com/stuttgart-things/dagger/kcl@v1.1.0 run \
   --source kcl \
   --parameters-file tests/kcl-movie-scripts-profile.yaml \
   export --path /tmp/rendered-omni-pitcher.yaml
 
 # render with inline parameters
-dagger call -m github.com/stuttgart-things/dagger/kcl@v0.82.0 run \
+dagger call -m github.com/stuttgart-things/dagger/kcl@v1.1.0 run \
   --source kcl \
   --parameters 'config.image=ghcr.io/stuttgart-things/homerun2-omni-pitcher:v1.1.2,config.namespace=homerun2' \
   export --path /tmp/rendered-omni-pitcher.yaml
@@ -32,7 +32,7 @@ kcl run kcl/main.k \
 
 ```bash
 # render + apply
-dagger call -m github.com/stuttgart-things/dagger/kcl@v0.82.0 run \
+dagger call -m github.com/stuttgart-things/dagger/kcl@v1.1.0 run \
   --source kcl \
   --parameters-file tests/kcl-movie-scripts-profile.yaml \
   export --path /tmp/rendered-omni-pitcher.yaml
