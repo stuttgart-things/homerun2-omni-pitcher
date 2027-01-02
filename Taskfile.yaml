@@ -184,7 +184,7 @@ tasks:
           SOURCE: "{{ .SOURCE_IMAGE }}"
           TARGET: "{{ .TARGET_IMAGE_REPO }}:{{ .VERSION }}"
           TARGET_USERNAME: $GITHUB_USER
-          TARGET_PASSWORD: env:GITHUB_TOKEN # pragma: allowlist secret
+          TARGET_PASSWORD: env://GITHUB_TOKEN # pragma: allowlist secret
 
   # === KCL Manifest Rendering ===
 
